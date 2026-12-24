@@ -1,0 +1,23 @@
+# 3세대의 대장균의 ID를 추력하는 SQL 문 작성
+WITH CASE1 AS (
+    SELECT 
+        E1.ID,
+        (E1.PARENT_ID) AS PARENT_ID_1,
+        (E2.PARENT_ID) AS PARENT_ID_2
+    FROM ECOLI_DATA E1
+    JOIN ECOLI_DATA E2
+        ON E1.PARENT_ID = E2.ID
+),
+CASE2 AS (
+    SELECT 
+        C1.ID,
+        C1.PARENT_ID_1,
+        C1.PARENT_ID_2,
+        (E3.PARENT_ID) AS PARENT_ID_3
+    FROM CASE1 C1
+    JOIN ECOLI_DATA E3
+        ON C1.PARENT_ID_2 = E3.ID
+)
+SELECT ID
+FROM CASE2
+WHERE PARENT_ID_3 IS NULL;
